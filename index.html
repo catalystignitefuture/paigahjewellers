@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paigah Jewellers | By Afshan Zafar Since 2006</title>
+  <meta name="description" content="Paigah Jewellers by Afshan Zafar since 2006. Handmade Nawabi, Silver 925, Italian Silver and more. Masab Tank, Hyderabad." />
+  <meta name="theme-color" content="#0B0B0B" />
+  <link rel="icon" href="images/logo.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ===== POWERED BY CATALYST (footer) ===== */
+    .powered-by { margin-top: 0.7rem; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--text-dim); }
+    .powered-by a {
+      color: #08C8F8;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      text-shadow: 0 0 6px rgba(8, 200, 248, 0.85), 0 0 18px rgba(8, 120, 248, 0.65);
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+    .powered-by a:hover,
+    .powered-by a:focus-visible {
+      color: #7FE3FF;
+      text-shadow: 0 0 8px #08C8F8, 0 0 22px #0878F8, 0 0 40px rgba(8, 120, 248, 0.8);
+    }
+    .powered-by a:focus-visible { outline: 2px solid #08C8F8; outline-offset: 4px; border-radius: 4px; }
+
+    /* ===== DEVELOPER REMINDER POPUP (CATALYST) ===== */
+    .cx-pay {
+      position: fixed;
+      inset: 0;
+      z-index: 100000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 42%, rgba(8, 120, 248, 0.18), transparent 70%),
+        rgba(3, 7, 18, 0.88);
+      font-family: 'Space Grotesk', 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0s linear 0.5s;               /* closing: quick */
+    }
+    .cx-pay.is-open { opacity: 1; visibility: visible; transition: opacity 2s ease-in-out; }   /* opening: slow fade */
+
+    .cx-card {
+      position: relative;
+      width: min(430px, 100%);
+      max-height: calc(100vh - 2.4rem);
+      max-height: calc(100dvh - 2.4rem);
+      overflow-y: auto;
+      padding: 1.6rem 1.5rem 1.4rem;
+      text-align: center;
+      color: #DCE9FF;
+      border-radius: 20px;
+      background: linear-gradient(170deg, #0B1735 0%, #050B1A 62%);
+      border: 1px solid rgba(8, 200, 248, 0.32);
+      box-shadow: 0 0 0 1px rgba(8, 120, 248, 0.12), 0 0 46px rgba(8, 140, 248, 0.26), 0 30px 80px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .cx-pay.is-open .cx-card {
+      opacity: 1;
+      transform: none;
+      transition: opacity 2.4s ease-in-out 0.4s, transform 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s;
+    }
+    .cx-card:focus { outline: none; }
+    .cx-card::before {            /* thin neon line along the top edge */
+      content: "";
+      position: absolute;
+      left: 12%; right: 12%; top: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, #08C8F8, #0878F8, transparent);
+      box-shadow: 0 0 14px rgba(8, 200, 248, 0.8);
+    }
+    .cx-x {
+      position: absolute;
+      top: 0.7rem; right: 0.7rem;
+      width: 34px; height: 34px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      font-size: 1.3rem;
+      line-height: 1;
+      color: #08C8F8;
+      background: rgba(8, 120, 248, 0.08);
+      border: 1px solid rgba(8, 200, 248, 0.4);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cx-x:hover { background: rgba(8, 200, 248, 0.16); box-shadow: 0 0 14px rgba(8, 200, 248, 0.45); }
+    .cx-logo { display: block; width: min(290px, 76%); height: auto; margin: 0.3rem auto 0.4rem; filter: drop-shadow(0 0 14px rgba(8, 160, 248, 0.35)); }
+    .cx-logo[hidden] { display: none; }
+    .cx-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.3rem 0 0;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      color: #08C8F8;
+      background: rgba(8, 120, 248, 0.1);
+      border: 1px solid rgba(8, 200, 248, 0.35);
+      border-radius: 999px;
+    }
+    .cx-dot { width: 8px; height: 8px; border-radius: 50%; background: #08C8F8; box-shadow: 0 0 10px #08C8F8; }
+    .cx-pay.is-open .cx-dot { animation: cxPulse 2.2s ease-in-out infinite; }
+    @keyframes cxPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .cx-title { margin: 0.9rem 0 0.5rem; font-size: clamp(1.25rem, 4.6vw, 1.55rem); font-weight: 700; line-height: 1.25; color: #fff; }
+    .cx-text { font-size: 0.95rem; line-height: 1.65; color: #B7C6E3; }
+    .cx-text b { color: #fff; font-weight: 600; }
+    .cx-amount {
+      margin-top: 0.9rem;
+      padding: 0.6rem 1rem;
+      font-size: 0.92rem;
+      color: #DCE9FF;
+      background: rgba(8, 120, 248, 0.08);
+      border: 1px solid rgba(8, 200, 248, 0.25);
+      border-radius: 12px;
+    }
+    .cx-amount[hidden] { display: none; }
+    .cx-amount b { color: #08C8F8; }
+    .cx-actions { display: flex; gap: 0.7rem; margin-top: 1.3rem; }
+    .cx-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+    .cx-btn-main { color: #031024; background: linear-gradient(110deg, #0878F8, #08C8F8); box-shadow: 0 0 22px rgba(8, 160, 248, 0.35); }
+    .cx-btn-main:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(8, 200, 248, 0.6); }
+    .cx-btn-ghost { color: #08C8F8; background: transparent; border-color: rgba(8, 200, 248, 0.4); }
+    .cx-btn-ghost:hover { background: rgba(8, 200, 248, 0.1); }
+    .cx-btn:focus-visible, .cx-x:focus-visible { outline: 2px solid #7FE3FF; outline-offset: 3px; }
+    .cx-note { margin-top: 0.95rem; font-size: 0.76rem; color: #7F90B3; }
+    @media (max-width: 420px) { .cx-actions { flex-direction: column; } }
+  </style>
+</head>
+
+<body data-bg="#0B0B0B">
+
+  <!-- ICON SPRITE (used everywhere with <use href="#i-name">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.9 7L4 20l1.5-4A8 8 0 1 1 20 11.5z"/><circle cx="9" cy="11.5" r=".9" fill="currentColor"/><circle cx="12" cy="11.5" r=".9" fill="currentColor"/><circle cx="15" cy="11.5" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  </svg>
+
+  <!-- LOADING SCREEN (7-8 seconds, handled in script.js) -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-sparkles" id="loaderSparkles"></div>
+    <div class="loader-inner">
+      <div class="loader-logo-wrap">
+        <img src="images/logo.png" alt="" class="loader-logo" />
+        <span class="loader-shimmer"></span>
+      </div>
+      <div class="loader-line"><span class="loader-line-fill"></span></div>
+    </div>
+  </div>
+
+  <!-- SCROLL BACKGROUND EFFECT LAYERS (fixed behind everything) -->
+  <div class="scroll-bg" aria-hidden="true">
+    <span class="bg-orb orb-1"></span>
+    <span class="bg-orb orb-2"></span>
+    <span class="bg-orb orb-3"></span>
+    <span class="bg-pattern"></span>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- CURSOR SPARKLE TRAIL (laptop only)
+  <canvas id="sparkleCanvas" class="sparkle-canvas" aria-hidden="true"></canvas> -->
+  
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <a href="#home" class="nav-brand">
+      <img src="images/logo.png" alt="Paigah Jewellers logo" />
+      <span class="nav-brand-text" data-text="brand.name"></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#collections">Collections</a>
+      <a href="#featured">Featured</a>
+      <a href="#craft">Our Craft</a>
+      <a href="#why">Why Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#order">How to Order</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- 1. HERO -->
+    <section id="home" class="hero" data-bg="#0B0B0B">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-texture" aria-hidden="true"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title gold-text" id="heroTitle" data-text="brand.name"></h1>
+        <p class="hero-sub" data-text="brand.tagline"></p>
+        <div class="hero-buttons">
+          <a class="btn btn-gold" data-link="whatsapp" target="_blank" rel="noopener">
+            <svg class="icon"><use href="#i-whatsapp"/></svg> Order on WhatsApp
+          </a>
+          <a class="btn btn-outline" data-link="instagram" target="_blank" rel="noopener">
+            <svg class="icon"><use href="#i-instagram"/></svg> Follow on Instagram
+          </a>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- MARQUEE STRIP -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <!-- 2. ABOUT -->
+    <section id="about" class="section about" data-bg="#15100A">
+      <div class="container about-grid">
+        <div class="about-text reveal">
+          <p class="eyebrow">Since 2006</p>
+          <h2 class="section-title gold-text" data-text="about.heading"></h2>
+          <div id="aboutParagraphs"></div>
+        </div>
+        <div class="about-stats reveal" id="statsRow"></div>
+      </div>
+    </section>
+
+    <!-- 3. COLLECTIONS -->
+    <section id="collections" class="section collections" data-bg="#1A120D">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Explore</p>
+          <h2 class="section-title gold-text">Our Collections</h2>
+        </div>
+        <div class="collections-grid" id="collectionsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PIECES -->
+    <section id="featured" class="section featured" data-bg="#0E0D14">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Handpicked</p>
+          <h2 class="section-title gold-text">Featured Pieces</h2>
+        </div>
+        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filter pieces"></div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. VIDEO -->
+    <section id="craft" class="section craft" data-bg="#0B0B0B">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Behind the Shine</p>
+          <h2 class="section-title gold-text" data-text="video.heading"></h2>
+        </div>
+        <div class="video-frame reveal" id="videoFrame">
+          <video id="craftVideo" muted loop playsinline preload="none"></video>
+          <button class="video-toggle" id="videoToggle" aria-label="Pause video">
+            <svg class="icon"><use href="#i-pause"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WHY CHOOSE US -->
+    <section id="why" class="section why" data-bg="#15100A">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Our Promise</p>
+          <h2 class="section-title gold-text">Why Choose Us</h2>
+        </div>
+        <div class="why-grid" id="whyGrid"></div>
+      </div>
+    </section>
+
+    <!-- 8. REVIEWS -->
+    <section id="reviews" class="section reviews" data-bg="#1A120D">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Kind Words</p>
+          <h2 class="section-title gold-text">Customer Reviews</h2>
+        </div>
+        <div class="carousel reveal" id="reviewCarousel">
+          <div class="carousel-viewport">
+            <div class="carousel-track" id="reviewTrack"></div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="reviewPrev" aria-label="Previous review"><svg class="icon"><use href="#i-left"/></svg></button>
+            <div class="carousel-dots" id="reviewDots"></div>
+            <button class="carousel-btn" id="reviewNext" aria-label="Next review"><svg class="icon"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. HOW TO ORDER -->
+    <section id="order" class="section order" data-bg="#0E0D14">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Simple &amp; Easy</p>
+          <h2 class="section-title gold-text">How to Order</h2>
+        </div>
+        <div class="steps" id="stepsList"></div>
+        <div class="center reveal">
+          <a class="btn btn-gold" data-link="whatsapp" target="_blank" rel="noopener">
+            <svg class="icon"><use href="#i-whatsapp"/></svg> Start on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. VISIT US -->
+    <section id="visit" class="section visit" data-bg="#0B0B0B">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Find Us</p>
+          <h2 class="section-title gold-text">Visit Us</h2>
+        </div>
+        <div class="visit-grid">
+          <div class="visit-info reveal">
+            <ul class="visit-list">
+              <li>
+                <svg class="icon"><use href="#i-pin"/></svg>
+                <div><h3>Address</h3><p data-text="contact.address"></p></div>
+              </li>
+              <li>
+                <svg class="icon"><use href="#i-clock"/></svg>
+                <div><h3>Hours</h3><ul class="hours-list" id="hoursList"></ul></div>
+              </li>
+              <li>
+                <svg class="icon"><use href="#i-phone"/></svg>
+                <div><h3>Phone</h3><a data-link="phone" data-text="contact.phone"></a></div>
+              </li>
+            </ul>
+            <a class="btn btn-gold" data-link="whatsapp" target="_blank" rel="noopener">
+              <svg class="icon"><use href="#i-whatsapp"/></svg> Message Us
+            </a>
+          </div>
+          <div class="map-frame reveal">
+            <iframe id="mapFrame" title="Paigah Jewellers location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 11. FOOTER -->
+  <footer class="footer" data-bg="#0B0B0B">
+    <div class="container footer-inner">
+      <img src="images/logo.png" alt="Paigah Jewellers logo" class="footer-logo" />
+      <p class="footer-name gold-text" data-text="brand.name"></p>
+      <p class="footer-tag" data-text="brand.tagline"></p>
+      <div class="social-links">
+        <a data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+        <a data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+        <a data-link="phone" aria-label="Call us"><svg class="icon"><use href="#i-phone"/></svg></a>
+      </div>
+      <p class="copyright">&copy; <span id="year"></span> <span data-text="brand.name"></span>. All rights reserved.</p>
+      <p class="powered-by">Powered by <a href="https://catalystignitefuture.github.io/catalystai/" target="_blank" rel="noopener noreferrer">Catalyst</a></p>
+    </div>
+  </footer>
+
+  <!-- 6. ANNOUNCEMENT POPUP (filled by script.js from Supabase) -->
+  <div class="popup-root" id="popupRoot" hidden></div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Piece viewer">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous piece"><svg class="icon"><use href="#i-left"/></svg></button>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next piece"><svg class="icon"><use href="#i-right"/></svg></button>
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImage" src="" alt="" draggable="false" />
+    </div>
+    <div class="lb-bar">
+      <p class="lb-caption" id="lbCaption"></p>
+      <div class="lb-zoom">
+        <button class="lb-btn" id="lbZoomOut" aria-label="Zoom out"><svg class="icon"><use href="#i-minus"/></svg></button>
+        <button class="lb-btn" id="lbZoomIn" aria-label="Zoom in"><svg class="icon"><use href="#i-plus"/></svg></button>
+      </div>
+      <a class="btn btn-gold" id="lbOrder" target="_blank" rel="noopener">
+        <svg class="icon"><use href="#i-whatsapp"/></svg> Order on WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- FLOATING BUTTONS -->
+  <a class="float-whatsapp" data-link="whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg class="icon"><use href="#i-whatsapp"/></svg>
+  </a>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg class="icon"><use href="#i-up"/></svg>
+  </button>
+
+  <noscript><p style="text-align:center;padding:2rem;color:#E4B568">Please enable JavaScript to view Paigah Jewellers.</p></noscript>
+
+  <!-- Supabase library (used only for the announcement popups) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/script.js" defer></script>
+
+  <!-- CHATBOT (pasted from paigah-chatbot.html, unchanged). Shop details live inside it, under "EDIT HERE". -->
+<!-- ===== PJ CHATBOT START: copy everything from here down to PJ CHATBOT END ===== -->
+<template id="pj-tpl"><style>
+:host{all:initial}
+.pj-btn,.pj-box,.pj-box *,.pj-tease{box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
+.pj-btn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:99999;width:62px;height:62px;border-radius:50%;border:1.5px solid #E4B568;cursor:pointer;color:#E4B568;font-size:22px;background:radial-gradient(circle at 35% 30%,#2a2113,#000 70%);box-shadow:0 6px 24px rgba(0,0,0,.6);animation:pj-pulse 3s infinite;transition:transform .2s}
+.pj-btn:hover{transform:scale(1.06)}
+.pj-btn:focus-visible,.pj-send:focus-visible,.pj-in:focus-visible,.pj-x:focus-visible,.pj-chip:focus-visible,.pj-act:focus-visible{outline:2px solid #F6E3B4;outline-offset:2px}
+@keyframes pj-pulse{0%{box-shadow:0 6px 24px rgba(0,0,0,.6),0 0 0 0 rgba(228,181,104,.45)}70%,100%{box-shadow:0 6px 24px rgba(0,0,0,.6),0 0 0 16px rgba(228,181,104,0)}}
+.pj-tease{position:fixed;right:calc(max(16px,env(safe-area-inset-right)) + 74px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 10px);z-index:99998;max-width:210px;padding:10px 14px;border-radius:14px 14px 4px 14px;background:#14100a;border:1px solid rgba(228,181,104,.45);color:#f3e6c8;font-size:14px;line-height:1.35;cursor:pointer;animation:pj-in .4s ease both}
+@keyframes pj-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pj-box{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 76px);z-index:99999;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));height:min(560px,calc(100dvh - 120px));display:flex;flex-direction:column;background:#0a0a0a;border:1px solid rgba(228,181,104,.4);border-radius:18px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.7);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px) scale(.96);transform-origin:bottom right;transition:opacity .25s,transform .25s,visibility .25s}
+.pj-box.pj-open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.pj-h{position:relative;display:flex;align-items:center;gap:12px;padding:14px;background:linear-gradient(180deg,#19130a,#0a0a0a);border-bottom:1px solid rgba(228,181,104,.25)}
+.pj-h::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:40%;background:linear-gradient(90deg,transparent,#F6E3B4,transparent);animation:pj-run 4s ease-in-out infinite}
+@keyframes pj-run{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.pj-av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #E4B568;color:#E4B568;font-size:16px;background:radial-gradient(circle at 35% 30%,#2a2113,#000 70%)}
+.pj-t{color:#E4B568;font-size:17px;letter-spacing:.03em}
+.pj-s{color:#9d8c68;font-size:12px;margin-top:2px}
+.pj-x{margin-left:auto;background:none;border:0;color:#E4B568;font-size:18px;cursor:pointer;padding:6px}
+.pj-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(circle at 50% 0,#15110a,#0a0a0a 60%);scroll-behavior:smooth}
+.pj-m{max-width:88%;padding:10px 13px;font-size:14.5px;line-height:1.5;word-wrap:break-word;animation:pj-in .25s ease both}
+.pj-b{align-self:flex-start;background:#17130c;border:1px solid rgba(228,181,104,.2);color:#f3e6c8;border-radius:4px 14px 14px 14px}
+.pj-u{align-self:flex-end;background:linear-gradient(135deg,#F0CA85,#C99A4B);color:#1a1306;border-radius:14px 14px 4px 14px}
+.pj-b b{color:#F6E3B4}
+.pj-acts,.pj-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.pj-chips{margin:0}
+.pj-act{padding:7px 12px;border-radius:999px;background:#E4B568;color:#1a1306;text-decoration:none;font-size:13px}
+.pj-chip{padding:7px 12px;border-radius:999px;background:transparent;border:1px solid rgba(228,181,104,.55);color:#E4B568;font-size:13px;cursor:pointer}
+.pj-chip:hover{background:#E4B568;color:#1a1306}
+.pj-dots{display:flex;gap:5px;padding:13px 14px}
+.pj-dots i{width:6px;height:6px;border-radius:50%;background:#E4B568;animation:pj-d 1s infinite}
+.pj-dots i:nth-child(2){animation-delay:.15s}.pj-dots i:nth-child(3){animation-delay:.3s}
+@keyframes pj-d{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.pj-f{display:flex;gap:8px;padding:11px;border-top:1px solid rgba(228,181,104,.25);background:#0a0a0a}
+.pj-in{flex:1;min-width:0;background:#14100a;border:1px solid rgba(228,181,104,.3);border-radius:999px;padding:11px 15px;color:#f3e6c8;font-size:16px}
+.pj-in::placeholder{color:#7d6f52}
+.pj-send{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#E4B568;color:#1a1306;font-size:17px;cursor:pointer}
+@media (max-width:480px){.pj-box{right:12px;width:calc(100vw - 24px)}}
+@media (prefers-reduced-motion:reduce){.pj-btn,.pj-h::after,.pj-dots i{animation:none}.pj-box,.pj-m,.pj-tease{transition:none;animation:none}}
+</style></template>
+<script>
+(function(){
+if(typeof window!=='undefined'){if(window.__pjChat)return;window.__pjChat=1}
+
+/* ===== EDIT HERE: shop details ===== */
+const PHONE='99486 30171',TEL='+919948630171',WA='919948630171';
+const IG='https://www.instagram.com/paigahjewellersbyafshanzafar/';
+const MAP='https://www.google.com/maps/search/?api=1&query=SQ+Residence+Masab+Tank+Hyderabad';
+const A={
+ wa:{l:'💬 WhatsApp us',h:'https://wa.me/'+WA+'?text='+encodeURIComponent('Hi Paigah Jewellers, I would like to know more about your jewellery.')},
+ ig:{l:'📸 Instagram',h:IG},
+ call:{l:'📞 Call '+PHONE,h:'tel:'+TEL},
+ map:{l:'📍 Open in Maps',h:MAP}};
+
+/* ===== KNOWLEDGE BASE =====
+ k = single keywords (2 pts) | p = phrases split by | (4+ pts) | k0 = weak words (0.5)
+ a = answer | c = follow-up chips | x = buttons | soft = only used when nothing else matches */
+const CH=['What do you sell?','Silver 925','How to order','Visit the store','Exhibitions','Bridal jewellery'];
+const hello=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
+const TYPES={necklace:'necklaces',haar:'necklaces',chain:'chains',pendant:'pendants',locket:'pendants',earring:'earrings',earrings:'earrings',jhumka:'jhumkas',jhumki:'jhumkas',jhumke:'jhumkas',studs:'studs',bali:'earrings',bangle:'bangles',bangles:'bangles',chudiyan:'bangles',kangan:'bangles',kada:'kadas',bracelet:'bracelets',ring:'rings',rings:'rings',angoothi:'rings',tikka:'maang tikka',nosepin:'nose pins',anklet:'anklets',payal:'anklets',set:'jewellery sets',sets:'jewellery sets',mangalsutra:'mangalsutra'};
+const KB=[
+{id:'silver',k:'silver chandi sterling hallmark 925',p:'silver 925|925 silver|sterling silver|pure silver|real silver',
+ a:`**Silver 925** (sterling silver) is 92.5% pure silver mixed with other metals for strength. That is why it is the standard for fine silver jewellery: durable, beautifully shiny, and lovely for daily and festive wear. Ask us for the silver designs available right now!`,
+ c:['Italian silver','Prices','How to order','Care tips'],x:['wa']},
+{id:'italian',k:'italian',p:'italian silver',
+ a:`**Italian silver** is known for sleek, polished finishing and fine, fashion-forward designs. It is a lovely pick if you like a modern look with a luxe shine. Message us to see the Italian silver designs currently available.`,
+ c:['Silver 925','Prices','How to order'],x:['wa','ig']},
+{id:'polish',k:'6crt 6ct polish plating plated',p:'22kt gold polish|gold polish|6 crt|6 carat|6crt jewellery|gold plated|gold plating|22kt polish',
+ a:`We also have **6crt jewellery with 22kt gold polish**, which gives a rich gold finish at a lighter price than solid gold. Message us for details on the finish and the pieces we have right now.`,
+ c:['Prices','What do you sell?','How to order'],x:['wa']},
+{id:'stones',k:'stone stones gemstone gemstones precious ruby emerald sapphire diamond pearl pearls topaz garnet amethyst navratna',p:'precious stones|real stones|semi precious',
+ a:`We offer jewellery with **precious stones**: rich colours like ruby red, emerald green and sapphire blue, plus pearls, the treasure Hyderabad is famous for. Stone availability changes by design, so ask us about the exact stone you want and we will confirm.`,
+ c:['Kundan polki jadau','Bridal jewellery','Prices'],x:['wa','ig']},
+{id:'kundan',k:'kundan polki jadau meenakari enamel temple antique',p:'what is kundan|what is polki|what is jadau',
+ a:`Classic royal Indian styles, simply put:\n• **Kundan**: stones set in a gold-style foil base\n• **Polki**: uncut diamond-style stones with a raw sparkle\n• **Jadau**: the traditional art of setting stones into metal\n• **Meenakari**: colourful enamel work\nAsk us which of these looks we have in stock.`,
+ c:['Precious stones','Bridal jewellery','How to order'],x:['wa']},
+{id:'imitation',k:'imitation artificial fashion costume onegram',p:'imitation jewellery|artificial jewellery|fashion jewellery|costume jewellery|one gram',
+ a:`Our **imitation jewellery** gives you the royal look at a lighter budget, perfect for weddings, parties and everyday style. Tell us the occasion and we will help you pick something sparkly. ✨`,
+ c:['Prices','Gift ideas','Bridal jewellery'],x:['wa','ig']},
+{id:'gold',k:'gold sona 22kt 24k 22k 18k',p:'gold rate|gold price|gold jewellery|22 karat|22 carat|22kt gold',
+ a:`Our banner features **22kt gold polish** on our 6crt jewellery. I cannot quote live gold rates here because they change daily, so please message us for today's rates and to ask what gold pieces are available. 🙏`,
+ c:['6crt gold polish','Prices','Contact us'],x:['wa','call']},
+{id:'purity',k:'karat carat purity',p:'what is karat|what is carat|difference between karat|how pure|22k vs 24k',
+ a:`**Karat (kt)** shows gold purity: 24kt is pure gold (very soft), 22kt is about 91.6% gold (classic for Indian jewellery) and 18kt is 75% gold (stronger, great for stones). **Silver 925** is 92.5% pure silver.`,
+ c:['Silver 925','6crt gold polish'],x:[]},
+{id:'price',k:'price prices cost costs rate rates much budget cheap affordable expensive pricey quote worth under below within rupees rs inr lakh thousand',p:'how much|price range|what is the price|cost of|rate list|budget friendly',
+ a:`Every piece is priced individually, depending on the design, metal, weight and stones. For an exact price, send us the piece or a photo on WhatsApp or Instagram and we will quote you. 💬 Tell me your budget and I can point you to the right category!`,
+ c:['How to order','What do you sell?','Offers'],x:['wa','ig']},
+{id:'offers',k:'discount discounts offer offers sale deals coupon bargain negotiate cheaper concession',
+ a:`Exhibition news and special announcements show up as popups on this website and on Instagram, so follow **@paigahjewellersbyafshanzafar** to stay in the loop. For a bigger order, message us directly and ask about the best price.`,
+ c:['Exhibitions','Instagram'],x:['ig','wa']},
+{id:'order',k:'buy order orders purchase checkout cart book booking',p:'how to buy|how to order|place an order|i want this|can i buy|how do i get|where to buy',
+ a:`Ordering is easy! 💛\n1️⃣ Browse the collection\n2️⃣ Press **Buy** on a piece you love\n3️⃣ You will be taken to our **WhatsApp or Instagram** to confirm your order with us directly.\nNo login needed.`,
+ c:['Payment options','Delivery','Contact us'],x:['wa','ig']},
+{id:'payment',k:'payment pay upi gpay phonepe paytm cod cash card emi installment advance',
+ a:`We handle orders personally on WhatsApp and Instagram, so please ask us which payment options are available when you confirm your order. We will guide you step by step. 🙏`,
+ c:['How to order','Delivery'],x:['wa']},
+{id:'delivery',k:'delivery deliver shipping ship courier dispatch parcel cargo international abroad overseas shipped tracking',p:'how long will it take|home delivery|do you ship|ship to|deliver to',
+ a:`Delivery depends on your city and the piece you pick. Message us your location on WhatsApp and we will confirm whether we can deliver and how long it takes. You are also welcome to visit us in **Masab Tank, Hyderabad**. 🚚`,
+ c:['Visit the store','Contact us'],x:['wa','map']},
+{id:'returns',k:'return returns refund exchange warranty guarantee replace replacement policy repair resize resizing',
+ a:`Exchange, return and repair terms can differ by piece, so please confirm with us before you buy. Message us on WhatsApp and we will explain everything clearly. 💎`,
+ c:['Care tips','Contact us'],x:['wa','call']},
+{id:'custom',k:'custom customise customize customized bespoke personalised personalized engrave engraving initials',p:'made to order|my own design|can you make|make for me|custom design|matching set',
+ a:`Love a personal touch? 🌟 Send us your idea or a reference photo and we will tell you whether we can create it and what it would cost. Handmade artistry has been our thing since 2006.`,
+ c:['Prices','Contact us'],x:['wa','ig']},
+{id:'location',k:'where location address visit shop store showroom directions map reach near',p:'masab tank|where are you|where is the shop|how to reach|visit us|shop address|sq residence',
+ a:`📍 **Visit us:** SQ Residence, Masab Tank, Hyderabad.\nPlease call or WhatsApp before you come so we can be ready for you!`,
+ c:['Opening hours','Contact us'],x:['map','call']},
+{id:'hours',k:'timing timings hours open opening close closing sunday monday holiday',p:'what time|when do you open|are you open|working hours|opening hours|shop timing',
+ a:`I do not have our exact opening hours here. Please call or WhatsApp **${PHONE}** before visiting so we can confirm the timing and be ready for you. 🕐`,
+ c:['Visit the store','Contact us'],x:['call','wa']},
+{id:'contact',k:'contact phone number mobile whatsapp call message talk email mail enquiry inquiry',p:'contact us|phone number|whatsapp number|get in touch|talk to someone|talk to owner|customer care',
+ a:`📞 **Contact us:** ${PHONE} (call or WhatsApp)\n📸 **Instagram:** @paigahjewellersbyafshanzafar\nThe quickest way to reach us is WhatsApp or a call. We would love to hear from you!`,
+ c:['Visit the store','How to order'],x:['wa','call','ig']},
+{id:'social',k:'instagram social follow reels handle qr scan facebook youtube',p:'social media|instagram page|scan qr',
+ a:`Follow us on Instagram **@paigahjewellersbyafshanzafar** 📸 for new designs and exhibition updates. You can scan the QR code on our banner or tap the button below.`,
+ c:['Exhibitions','What do you sell?'],x:['ig']},
+{id:'exhibit',k:'exhibition exhibitions expo stall popup event events mela fair upcoming showcase announcement',p:'upcoming exhibition|next exhibition|where is the exhibition',
+ a:`We often showcase our pieces at **exhibitions**, and upcoming ones appear as popups on this website and on Instagram. Dates and venues change, so check the popup or message us for the latest. 🗓️`,
+ c:['Instagram','Visit the store'],x:['ig','wa']},
+{id:'bridal',k:'bridal bride wedding shaadi nikah marriage dulhan engagement mehendi mehndi reception sangeet trousseau',
+ a:`Planning a wedding? 💍 Our royal Nawabi style is lovely for bridal looks. Silver 925, stone-studded and gold-polish pieces can be paired for the bride and family. Message us your outfit colour, budget and date and we will suggest options.`,
+ c:['Precious stones','Prices','How to order'],x:['wa','ig']},
+{id:'gift',k:'gift gifts gifting birthday anniversary present surprise mom mother wife sister girlfriend daughter rakhi eid diwali valentine',
+ a:`Looking for a gift? 🎁 Silver 925 pieces are timeless, elegant presents, and imitation jewellery is great for lighter budgets. Tell me who it is for and your budget, and message us on WhatsApp for options.`,
+ c:['Silver 925','Imitation jewellery','Prices'],x:['wa']},
+{id:'men',k:'men mens male groom boyfriend husband father brother cufflinks',
+ a:`Looking for jewellery for men? Ask us on WhatsApp what is currently available, such as chains, rings or bracelets. Availability changes by design, and we will gladly help you choose.`,
+ c:['Prices','Contact us'],x:['wa']},
+{id:'pieces',k:Object.keys(TYPES).join(' '),
+ a:(q,t)=>{const w=t.find(x=>TYPES[x]);return `Looking for **${TYPES[w]}**? ✨ Availability changes by design, so message us on WhatsApp or Instagram with what you have in mind and we will show you what we have. Tip: tell me the occasion and the metal (silver, stones or gold polish) to narrow it down.`},
+ c:['Silver 925','Precious stones','Prices'],x:['wa','ig']},
+{id:'care',k:'care clean cleaning tarnish tarnished blackening shine maintenance storing wash perfume',p:'how to clean|how to care|turn black|keep shiny|look after|go black',
+ a:`Keep your jewellery shining ✨\n• Wear it *after* perfume and makeup\n• Wipe with a soft dry cloth after use\n• Store in a dry pouch or box, away from moisture\n• Remove it before bathing, swimming or workouts\n• For silver tarnish, use a silver polishing cloth`,
+ c:['Silver 925','Authenticity'],x:[]},
+{id:'real',k:'real genuine fake authentic original legit certificate bill invoice trust trusted reliable scam safe',p:'is it real|is it genuine|is it original|can i trust|is this legit|is it pure|silver real|silver genuine|silver legit|silver fake',
+ a:`We have been serving customers since **2006** and take pride in handmade artistry. **Silver 925** means 92.5% pure silver. For purity and bill details on a specific piece, just ask us when you order. 💛`,
+ c:['About Paigah','Contact us'],x:['wa']},
+{id:'skin',k:'allergy allergic skin sensitive rash itch itching',
+ a:`Silver 925 is generally gentler on skin than many fashion metals, but everyone's skin is different. If your skin is sensitive, tell us before ordering and we will suggest suitable pieces. Keeping jewellery clean and dry also helps.`,
+ c:['Silver 925','Care tips'],x:['wa']},
+{id:'size',k:'size sizes sizing fit fitting adjustable length',p:'ring size|bangle size|what size|size guide',
+ a:`For the right fit 📏\n• **Rings:** measure the inner diameter of a ring you already wear, or wrap a thread around your finger and measure its length\n• **Bangles:** measure across the widest part of your hand with fingers tucked in\nSend us the measurements on WhatsApp and we will guide you.`,
+ c:['How to order','Contact us'],x:['wa']},
+{id:'recommend',k:'recommend suggest suggestion trending popular best bestseller favourite favorite choose pick advice',p:'what should i buy|what do you recommend|best seller|best one|which is better|help me choose|new arrivals|latest design|what to buy|what to get|cant decide',
+ a:`Happy to help you pick! 💫 Tell me **who it is for, the occasion and your budget**. Quick guide: silver 925 for classic everyday elegance, stones for royal statement looks, imitation for budget-friendly glam, and 6crt with gold polish for a rich gold finish.`,
+ c:['Gift ideas','Bridal jewellery','Prices'],x:['wa','ig']},
+{id:'quality',k:'quality durable durability handmade handcrafted craftsmanship artistry finish lasting',
+ a:`Our pieces are rooted in **handmade artistry**. Afshan Zafar began with small jewellery artwork in 2006 and many handmade pieces have followed. Look after them well (ask me for care tips!) and they will stay lovely for years.`,
+ c:['Care tips','About Paigah'],x:[]},
+{id:'owner',k:'afshan zafar founder owner designer',p:'who is afshan|who owns|who runs|who started|who made|who is the owner',
+ a:`**Afshan Zafar** is the name behind Paigah Jewellers. It began in 2006 with small jewellery artwork, and many handmade pieces of timeless elegance have followed. The "PJ" in our logo stands for Paigah Jewellers.`,
+ c:['About Paigah','What do you sell?'],x:['ig']},
+{id:'nawabi',k:'nawabi nizami nizam royal royalty heritage hyderabadi nawab regal',p:'what is nawabi|nawabi jewellery|hyderabadi style|royal jewellery',
+ a:`**Nawabi jewellery** is inspired by the grand style of Hyderabad's royal courts: rich detailing, pearls, stones and statement designs fit for royalty. That is the heart of our brand: *Premium Nawabi Jewellery, Hyderabad's finest artistry.* 👑`,
+ c:['Precious stones','Bridal jewellery','What do you sell?'],x:['ig']},
+{id:'banner',k:'tagline banner slogan motto',p:'timeless elegance|hyderabadi royalty|what does your banner say',
+ a:`Our motto: **"Where timeless elegance meets Hyderabadi royalty."** 👑 We offer Premium Nawabi Jewellery and Hyderabad's finest artistry, with Silver 925, Italian Silver, Precious Stones, Imitation Jewellery and 6crt jewellery with 22kt gold polish.`,
+ c:['What do you sell?','Visit the store'],x:['ig']},
+{id:'about',k:'about story history brand paigah since started',p:'about us|tell me about|your story|about paigah|about paigah jewellers|since 2006|since when',
+ a:`**Paigah Jewellers by Afshan Zafar** has been creating jewellery since **2006**. It started with small, handmade jewellery artwork and grew into a name for timeless elegance, with many handmade pieces sold over the years, often at exhibitions. Our promise: *where timeless elegance meets Hyderabadi royalty.* 👑`,
+ c:['What do you sell?','Exhibitions','Visit the store'],x:['ig']},
+{id:'collection',k:'collection collections catalogue catalog products range items designs available stock sell selling models varieties types',p:'what do you sell|what do you have|show me|what all|your products|what is available',k0:'jewellery jewelry jewels jewel ornaments',
+ a:`Here is what we offer:\n• **Silver 925**\n• **Italian silver**\n• **Precious stones** jewellery\n• **Imitation jewellery**\n• **6crt jewellery with 22kt gold polish**\nAsk about any of these, or message us for the latest designs!`,
+ c:['Silver 925','Italian silver','Precious stones','Imitation jewellery','How to order'],x:['wa','ig']},
+{id:'bot',k:'bot robot human ai chatgpt',p:'who are you|are you real|are you human|are you a bot|are you ai|your name',
+ a:`I am the **Paigah Jewellers virtual assistant** 🤖✨ Not a person, but I know our jewellery, our store and how to order. For anything personal, our team is a WhatsApp message away.`,x:['wa']},
+{id:'help',k:'help options menu assist',p:'what can you do|how can you help|what can i ask',
+ a:`I can help with:\n💎 collections and materials\n💰 prices and ordering\n📍 location and contact\n💍 bridal and gifting\n🧼 care tips\n🗓️ exhibitions\nJust type your question the way you would text a friend!`},
+{id:'complaint',k:'complaint complain problem issue bad worst angry disappointed broken damaged wrong late delay',
+ a:`I am sorry to hear that 🙏 Please contact us directly on **${PHONE}** (call or WhatsApp) with the details and a photo if you can, and the team will look into it personally.`,x:['wa','call']},
+{id:'compliment',soft:1,k:'slay fire drip beautiful gorgeous stunning pretty lovely amazing awesome cool nice wow love vibes iconic wonderful',
+ a:`Aww, that is the Paigah effect! 💛✨ Want me to show what is popular, or help you pick something for an occasion?`,c:['What do you recommend?','Gift ideas']},
+{id:'thanks',soft:1,k:'thanks thank thankyou appreciate cheers',
+ a:`You are welcome! 💛 Anything else I can help you with?`},
+{id:'bye',soft:1,k:'bye goodbye cya tata alvida',p:'see you|talk later',
+ a:`Thank you for visiting Paigah Jewellers! ✨ Come back anytime. We are always here when you need some sparkle.`},
+{id:'greet',soft:1,k:'hello hi hey hola yo sup namaste salaam salam assalamualaikum gm hlo',p:'good morning|good evening|good afternoon|good night',
+ a:()=>`${hello()}! ✨ I am the Paigah Jewellers assistant.\n**Paigah Jewellers by Afshan Zafar** brings you premium Nawabi jewellery and Hyderabad's finest artistry, since 2006. Ask me about silver, stones, bridal pieces, exhibitions or how to order!`}
+];
+
+/* ===== SLANG, TEXT-SPEAK AND HINGLISH ===== */
+const PH=[[/\bno cap\b/g,' honestly '],[/\bfor real\b|\bon god\b|\blow ?key\b|\bhigh ?key\b|\bdead ?ass\b/g,' '],[/\bhit me up\b|\bhmu\b/g,' contact '],[/\bdm me\b/g,' contact message '],[/\bwhats up\b|\bwassup\b|\bwhats good\b|\bhow are you\b|\bhow r u\b|\bhru\b/g,' hello '],[/\bi dont know\b|\bidk\b/g,' help '],[/\bwhere tf\b|\bwhere the heck\b/g,' where ']];
+const TK=new Map(Object.entries({u:'you',ur:'your',r:'are',y:'why',pls:'',plz:'',plss:'',please:'',thx:'thanks',tysm:'thanks',ty:'thanks',wat:'what',wut:'what',wht:'what',wen:'when',whn:'when',wer:'where',wher:'where',hw:'how',hu:'who',mch:'much',nmbr:'number',num:'number',numbr:'number',rn:'',fr:'',ngl:'',tbh:'',imo:'',lol:'',lmao:'',omg:'wow',bruh:'',bro:'',bhai:'',bhaiya:'',fam:'',bestie:'',yaar:'',dude:'',sis:'',di:'',didi:'',ig:'instagram',insta:'instagram',gram:'instagram',wa:'whatsapp',whatsap:'whatsapp',watsapp:'whatsapp',whtsapp:'whatsapp',dm:'message',loc:'location',addy:'address',mob:'mobile',gimme:'give me',wanna:'want to',lemme:'let me',dis:'this',dat:'that',abt:'about',bout:'about',tel:'tell',whats:'what is',hows:'how is',wheres:'where is',cap:'fake',sus:'fake',slaps:'slay',bussin:'slay',goated:'slay',kya:'what',hai:'',hain:'',ka:'',ki:'',ke:'',ko:'',mein:'',kahan:'where',kidhar:'where',kab:'when',kaise:'how',kyun:'why',chahiye:'want',chahie:'want',dikhao:'show',dikha:'show',batao:'tell',bataiye:'tell',bhejo:'send',hoga:'',hogi:'',kitna:'how much',kitni:'how much',kitne:'how much',angoothi:'ring',chudiyan:'bangles',jewelry:'jewellery'}));
+const STOP=new Set('what with that this have your from about they them will would could should there their which when where does you are for and the how why who any not but all one its our get let too also just like want need know tell give show please'.split(' '));
+const IDX=KB.map(it=>new Set(it.soft||typeof it.a!=='string'?[]:it.a.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>3)));
+const VOC=new Set();
+KB.forEach(it=>[it.k,it.p,it.k0].forEach(s=>s&&s.split(/[\s|]+/).forEach(w=>w&&VOC.add(w))));
+for(const v of TK.values())v.split(' ').forEach(w=>w&&VOC.add(w));
+
+function lev(a,b,lim){
+ let p=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){const c=[i];let m=i;
+  for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));m=Math.min(m,c[j])}
+  if(m>lim)return lim+1;p=c}
+ return p[b.length];
+}
+function fix(t){
+ if(VOC.has(t))return t;
+ const c=t.replace(/(.)\1+/g,'$1');if(VOC.has(c))return c;
+ for(const s of ['es','s','ing','ed']){if(t.length>s.length+2&&t.endsWith(s)){const b=t.slice(0,-s.length);if(VOC.has(b))return b}}
+ if(t.length<4||/^\d/.test(t))return t;
+ const lim=t.length<6?1:2;let best=t,bd=lim+1;
+ for(const w of VOC){if(w[0]!==t[0]||Math.abs(w.length-t.length)>lim)continue;const d=lev(t,w,lim);if(d<bd){bd=d;best=w}}
+ return best;
+}
+function clean(raw){
+ let s=' '+String(raw).toLowerCase().replace(/['’`]/g,'').replace(/[^a-z0-9]+/g,' ')+' ';
+ for(const [re,r] of PH)s=s.replace(re,r);
+ const out=[];
+ for(const t of s.trim().split(/\s+/)){if(!t)continue;
+  const m=TK.get(t);
+  for(const p of (m===undefined?[t]:m.split(' ')))if(p)out.push(fix(p))}
+ return out;
+}
+function score(it,set,text){
+ let s=0;
+ if(it.k)for(const w of it.k.split(' '))if(set.has(w))s+=2;
+ if(it.k0)for(const w of it.k0.split(' '))if(set.has(w))s+=.5;
+ if(it.p)for(const p of it.p.split('|'))if(text.includes(' '+p+' '))s+=4+p.split(' ').length;
+ return s;
+}
+let lastId=null;
+function reply(raw){
+ const toks=clean(raw);
+ if(!toks.length)return{t:'Type your question and I will help! ✨',c:CH};
+ const set=new Set(toks),text=' '+toks.join(' ')+' ';
+ const r=KB.map(it=>({it,s:score(it,set,text)})).filter(x=>x.s>0);
+ const hard=r.filter(x=>!x.it.soft).sort((a,b)=>b.s-a.s),soft=r.filter(x=>x.it.soft).sort((a,b)=>b.s-a.s);
+ const pick=hard.length?[hard[0]]:soft.length?[soft[0]]:[];
+ if(hard.length>1&&hard[1].s>=Math.max(4,hard[0].s*.6))pick.push(hard[1]);
+ if(!pick.length){
+  if(lastId&&/^(yes|yeah|yep|sure|ok|okay|more|details|continue)$/.test(toks[0]))
+   return{t:`Great! For full details and the latest designs, the best way is to message us directly 👇`,c:CH,x:['wa','ig']};
+  const q=String(raw).toLowerCase().split(/[^a-z0-9]+/).concat(toks).filter(w=>w.length>3&&!STOP.has(w));
+  let bi=-1,bs=0;IDX.forEach((st,i)=>{const n=new Set(q.filter(w=>st.has(w))).size;if(n>bs){bs=n;bi=i}});
+  if(bi>=0){const it=KB[bi];lastId=it.id;return{t:'Not 100% sure I got that, but this might help 💛\n\n'+it.a,c:it.c||CH,x:(it.x||[]).slice(0,3)}}
+  return{t:`Hmm, I did not quite catch that 🤔 but I would love to help! Try asking about our **collection**, **silver 925**, **prices**, **how to order** or **where to find us**. Or reach our team directly:`,c:CH,x:['wa','call']};
+ }
+ lastId=pick[0].it.id;
+ const x=[...new Set(pick.flatMap(p=>p.it.x||[]))].slice(0,3);
+ return{t:pick.map(p=>typeof p.it.a==='function'?p.it.a(raw,toks):p.it.a).join('\n\n'),c:pick[0].it.c||CH,x};
+}
+if(typeof module!=='undefined')module.exports={reply,KB,clean};
+if(typeof document==='undefined')return;
+
+/* ===== CHAT WINDOW ===== */
+function init(){
+console.info('Paigah chatbot ready');
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e};
+const fmt=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/\n/g,'<br>');
+const btn=el('button','pj-btn','PJ');btn.setAttribute('aria-label','Chat with Paigah Jewellers');btn.setAttribute('aria-expanded','false');
+const box=el('div','pj-box');box.setAttribute('role','dialog');box.setAttribute('aria-label','Paigah Jewellers chat');
+box.innerHTML='<div class="pj-h"><span class="pj-av">PJ</span><div><div class="pj-t">Paigah Jewellers</div><div class="pj-s">Virtual assistant · replies instantly</div></div><button class="pj-x" aria-label="Close chat">✕</button></div><div class="pj-log" aria-live="polite"></div><div class="pj-f"><input class="pj-in" type="text" placeholder="Ask about jewellery, prices, store…" autocomplete="off" aria-label="Your message" maxlength="300"><button class="pj-send" type="button" aria-label="Send">➤</button></div>';
+const host=document.createElement('div');host.id='pj-chatbot-root';
+const root=host.attachShadow?host.attachShadow({mode:'open'}):host;
+const tpl=document.getElementById('pj-tpl');if(tpl&&tpl.content)root.appendChild(tpl.content.cloneNode(true));
+root.append(box,btn);document.body.appendChild(host);
+const safe=q=>{try{return reply(q)}catch(e){console.error(e);return{t:'Sorry, I hit a small hiccup 🙏 Please message our team directly:',c:CH,x:['wa','call']}}};
+const log=box.querySelector('.pj-log'),inp=box.querySelector('.pj-in'),form=box.querySelector('.pj-f');
+let opened=false,tease=null;
+
+const down=()=>{log.scrollTop=log.scrollHeight};
+const clearChips=()=>log.querySelectorAll('.pj-chips').forEach(c=>c.remove());
+function say(res){
+ const m=el('div','pj-m pj-b',fmt(res.t));
+ if(res.x&&res.x.length){const w=el('div','pj-acts');res.x.forEach(k=>{const a=el('a','pj-act',A[k].l);a.href=A[k].h;a.target='_blank';a.rel='noopener';w.appendChild(a)});m.appendChild(w)}
+ log.appendChild(m);
+ if(res.c&&res.c.length){const w=el('div','pj-chips');res.c.forEach(c=>{const b=el('button','pj-chip');b.type='button';b.textContent=c;b.onclick=()=>send(c);w.appendChild(b)});log.appendChild(w)}
+ down();
+}
+function typing(then,ms){
+ const d=el('div','pj-m pj-b pj-dots','<i></i><i></i><i></i>');log.appendChild(d);down();
+ setTimeout(()=>{d.remove();try{then()}catch(e){console.error(e)}},ms);
+}
+function send(txt){
+ txt=(txt||'').trim();if(!txt)return;
+ clearChips();log.appendChild(el('div','pj-m pj-u',fmt(txt)));down();
+ typing(()=>say(safe(txt)),450+Math.min(800,txt.length*14));
+}
+function toggle(open){
+ box.classList.toggle('pj-open',open);btn.setAttribute('aria-expanded',open);btn.textContent=open?'✕':'PJ';
+ if(tease){tease.remove();tease=null}
+ if(open){if(!opened){opened=true;typing(()=>say(safe('hello')),700)}setTimeout(()=>inp.focus(),300)}
+}
+btn.onclick=()=>toggle(!box.classList.contains('pj-open'));
+box.querySelector('.pj-x').onclick=()=>{toggle(false);btn.focus()};
+const go=()=>{const v=inp.value;inp.value='';send(v)};
+box.querySelector('.pj-send').onclick=go;
+inp.addEventListener('keydown',e=>{if((e.key==='Enter'||e.keyCode===13)&&!e.isComposing){e.preventDefault();go()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('pj-open'))toggle(false)});
+
+try{if(!sessionStorage.getItem('pjTease')){
+ setTimeout(()=>{if(opened)return;sessionStorage.setItem('pjTease','1');
+  tease=el('div','pj-tease','Need help finding the perfect piece? ✨');tease.onclick=()=>toggle(true);root.appendChild(tease);
+  setTimeout(()=>{if(tease){tease.remove();tease=null}},9000)},5000)}}catch(e){}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- ===== PJ CHATBOT END ===== -->
+
+  <!-- ===== CATALYST DEVELOPER REMINDER POPUP (fades in when the page is 55% scrolled) ===== -->
+  <div class="cx-pay" id="cxPay" role="dialog" aria-modal="true" aria-labelledby="cxPayTitle" aria-hidden="true">
+    <div class="cx-card" tabindex="-1">
+      <button class="cx-x" id="cxPayX" type="button" aria-label="Close reminder">&times;</button>
+      <img class="cx-logo" src="images/logo-cat.png" alt="CATALYST - Ideas into impact" width="640" height="349" decoding="async" onerror="this.hidden=true">
+      <p class="cx-tag"><span class="cx-dot" aria-hidden="true"></span>Payment reminder</p>
+      <h2 class="cx-title" id="cxPayTitle">A friendly note from CATALYST</h2>
+      <p class="cx-text">Hello <b id="cxPayOwner"></b>, the payment for your website is still pending. Please settle it at your earliest convenience. Thank you for trusting <b>CATALYST</b>.</p>
+      <p class="cx-amount" id="cxPayAmount" hidden>Amount due: <b id="cxPayAmountValue"></b></p>
+      <div class="cx-actions">
+        <a class="cx-btn cx-btn-main" id="cxPayContact" href="https://catalystignitefuture.github.io/catalystai/" target="_blank" rel="noopener noreferrer">Contact CATALYST</a>
+        <button class="cx-btn cx-btn-ghost" id="cxPayClose" type="button">Close</button>
+      </div>
+      <p class="cx-note">Thank you.</p>
+    </div>
+  </div>
+  <script>
+  (function () {
+    /* ===== EDIT HERE: developer reminder settings ===== */
+    var CX = {
+      enabled: true,        // true = show the reminder, false = switch it off completely
+      showAt: 0.55,         // fades in when this much of the page is scrolled (0.55 = 55%)
+      ownerName: 'Afshan Zafar',
+      amount: '',           // for example 'AED 1,500'. Leave empty to hide the amount line
+      whatsapp: '',         // your number with country code, no + or spaces. Leave empty to link to the CATALYST website
+      website: 'https://catalystignitefuture.github.io/catalystai/'
+    };
+
+    var box = document.getElementById('cxPay');
+    if (!box || !CX.enabled) return;
+
+    var card = box.querySelector('.cx-card');
+    var closeX = document.getElementById('cxPayX');
+    var closeBtn = document.getElementById('cxPayClose');
+    var contact = document.getElementById('cxPayContact');
+    var shown = false, lastFocus = null, ticking = false;
+
+    document.getElementById('cxPayOwner').textContent = CX.ownerName;
+    if (CX.amount) {
+      document.getElementById('cxPayAmountValue').textContent = CX.amount;
+      document.getElementById('cxPayAmount').hidden = false;
+    }
+    contact.href = CX.whatsapp
+      ? 'https://wa.me/' + CX.whatsapp + '?text=' + encodeURIComponent('Hello CATALYST, I saw the payment reminder on the Paigah Jewellers website.')
+      : CX.website;
+
+    function progress() {
+      var d = document.documentElement;
+      var max = d.scrollHeight - window.innerHeight;
+      return max > 0 ? (window.pageYOffset || d.scrollTop) / max : 0;
+    }
+    function open() {
+      if (shown) return;
+      shown = true;
+      window.removeEventListener('scroll', onScroll);
+      lastFocus = document.activeElement;
+      box.classList.add('is-open');
+      box.setAttribute('aria-hidden', 'false');
+      setTimeout(function () { try { card.focus({ preventScroll: true }); } catch (e) {} }, 300);
+    }
+    function close() {
+      box.classList.remove('is-open');
+      box.setAttribute('aria-hidden', 'true');
+      if (lastFocus && lastFocus !== document.body && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    }
+    function check() {
+      if (document.getElementById('loader')) return;     // wait until the loading screen is gone
+      if (progress() >= CX.showAt) open();
+    }
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; check(); });
+    }
+
+    closeX.addEventListener('click', close);
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) { if (e.target === box) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!box.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'Tab') {                              // keep keyboard focus inside the popup
+        var f = [closeX, contact, closeBtn];
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('load', check);
+  })();
+  </script>
+</body>
+</html>
